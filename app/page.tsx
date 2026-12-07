@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  NAME, FIRST_NAME, EMAIL, INSTAGRAM, SOCIAL, PHOTOS, GALLERY_ORDER, HERO, ABOUT, STATS, WHY, CATS, REELS,
+  NAME, FIRST_NAME, EMAIL, INSTAGRAM, SOCIAL, PHOTOS, GALLERY_ORDER, HERO, ABOUT, STATS, WHY, REELS,
   BRAND_COUNT, BRAND_LOGOS, SERVICES, STEPS, QUOTES, PROJECT_TYPES, HIGHLIGHTS,
-  type Cat, type Reel, type SocialIcon,
+  type SocialIcon,
 } from "./content";
 
 const P = (n: string) => "/image/" + encodeURIComponent(n);
-const igUrl = (r: Reel) => `https://www.instagram.com/${r.type === "p" ? "p" : "reel"}/${r.id}/`;
 
 /* =====================================================================
    LITTLE PIECES
@@ -167,8 +166,6 @@ const BLANK = { name: "", brand: "", type: PROJECT_TYPES[0], date: "", email: ""
 
 export default function Home() {
   const [files, setFiles] = useState<string[]>([]);
-  const [cat, setCat] = useState<Cat>(CATS[0]);
-  const [reel, setReel] = useState<Reel | null>(null);
   const [lb, setLb] = useState<number | null>(null);
   const [menu, setMenu] = useState(false);
   const [f, setF] = useState(BLANK);
@@ -185,22 +182,23 @@ export default function Home() {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
-  }, [files.length, cat]);
+  }, [files.length]);
 
-  const used = new Set<string>([PHOTOS.heart, PHOTOS.oval, PHOTOS.ticket, PHOTOS.about, PHOTOS.letter, ...PHOTOS.why, ...REELS.map((r) => r.cover ?? "")].filter(Boolean));
+  const used = new Set<string>([PHOTOS.heart, PHOTOS.oval, PHOTOS.ticket, PHOTOS.about, PHOTOS.letter, ...PHOTOS.why].filter(Boolean));
   const rest = files.filter((n) => !used.has(n));
   const gallery = [...GALLERY_ORDER.filter((n) => rest.includes(n)), ...rest.filter((n) => !GALLERY_ORDER.includes(n))];
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setLb(null); setReel(null); }
+      if (e.key === "Escape") setLb(null);
       if (gallery.length && e.key === "ArrowRight") setLb((i) => (i === null ? i : (i + 1) % gallery.length));
       if (gallery.length && e.key === "ArrowLeft") setLb((i) => (i === null ? i : (i - 1 + gallery.length) % gallery.length));
     };
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   }, [gallery.length]);
 
-  const world = REELS.filter((r) => r.cat === cat);
+  const reelRow = useRef<HTMLDivElement>(null);
+  const slide = (dir: number) => reelRow.current?.scrollBy({ left: dir * reelRow.current.clientWidth * 0.8, behavior: "smooth" });
   const rows: [string, string][][] = [];
   for (let i = 0; i < BRAND_LOGOS.length; i += 6) rows.push(BRAND_LOGOS.slice(i, i + 6));
 
@@ -317,21 +315,22 @@ export default function Home() {
       {/* VIDEOS */}
       <section className="work" id="work">
         <Wave className="w-pink-m" />
-        <Title tag="press play" text="A few favorites: my glow up series, try-ons, unboxings and before & afters. Tap one to watch it on my Instagram.">my little videos</Title>
-        <div className="tabs" role="tablist">
-          {CATS.map((c) => <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? "on" : ""} onClick={() => setCat(c)}>{c}</button>)}
+        <Title tag="press play" text="My latest campaigns, straight from my Instagram. Swipe through and tap one to watch it right here.">my little videos</Title>
+        <div className="reel-wrap rv">
+          <button type="button" className="reel-arrow prev" onClick={() => slide(-1)} aria-label="Previous videos">‹</button>
+          <div className="reels" ref={reelRow}>
+            {REELS.map((id, i) => (
+              <div key={id} className="reel">
+                <div className="reel-frame">
+                  <iframe src={`https://www.instagram.com/reel/${id}/embed/`} title={`${FIRST_NAME}'s video ${i + 1}`} loading="lazy" scrolling="no" allowFullScreen />
+                </div>
+                <a className="reel-t" href={`https://www.instagram.com/reel/${id}/`} target="_blank" rel="noreferrer">watch on Instagram ♡</a>
+              </div>
+            ))}
+          </div>
+          <button type="button" className="reel-arrow next" onClick={() => slide(1)} aria-label="More videos">›</button>
         </div>
-        <div className="reels" key={cat}>
-          {world.map((r) => {
-            const inner = (<>
-              <span className="reel-img"><Photo src={r.cover} alt="" pos="50% 30%" /><span className="play" aria-hidden="true">▶</span></span>
-              <span className="reel-t">{r.title}</span>
-            </>);
-            return r.id
-              ? <button key={r.title} className="reel" onClick={() => setReel(r)} aria-label={`Play ${r.title}`}>{inner}</button>
-              : <a key={r.title} className="reel" href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label={`${r.title}, watch on Instagram`}>{inner}</a>;
-          })}
-        </div>
+        <p className="reel-more"><a href={INSTAGRAM} target="_blank" rel="noreferrer">see all my videos on Instagram →</a></p>
       </section>
 
       {/* PHOTO DUMP */}
@@ -460,15 +459,6 @@ export default function Home() {
             <button className="nav prev" aria-label="Previous" onClick={(e) => { e.stopPropagation(); setLb((lb - 1 + gallery.length) % gallery.length); }}>‹</button>
             <button className="nav next" aria-label="Next" onClick={(e) => { e.stopPropagation(); setLb((lb + 1) % gallery.length); }}>›</button>
           </>)}
-        </div>
-      )}
-      {reel && reel.id && (
-        <div className="modal" role="dialog" aria-modal="true" aria-label={reel.title} onClick={() => setReel(null)}>
-          <div className="frame" onClick={(e) => e.stopPropagation()}>
-            <iframe src={`${igUrl(reel)}embed`} title={reel.title} allowFullScreen />
-            <a href={igUrl(reel)} target="_blank" rel="noreferrer">Open on Instagram</a>
-          </div>
-          <button className="x" aria-label="Close" onClick={() => setReel(null)}>×</button>
         </div>
       )}
     </main>

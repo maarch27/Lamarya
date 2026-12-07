@@ -75,29 +75,15 @@ export const WHY: [string, string, string][] = [
 ];
 
 /* ---------------------------------------------------------------------
-   VIDEOS. cover is a still in public/image. Add an Instagram id (the
-   part after /reel/ in the link) to make a card play on the site;
-   cards without an id open her Instagram.
+   VIDEOS: her Instagram reels, shown live on the site (they play right
+   on the page). To add one, copy the part after /reel/ in the link,
+   e.g. https://www.instagram.com/reel/DgiTkdgIVxL/  ->  "DgiTkdgIVxL".
+   Newest first.
    --------------------------------------------------------------------- */
-export const CATS = ["Lifestyle", "Fashion", "Unboxing", "Beauty & Tech"] as const;
-export type Cat = (typeof CATS)[number];
-export type Reel = { id?: string; type?: "p"; title: string; cat: Cat; cover?: string };
-export const REELS: Reel[] = [
-  { title: "Summer glow up, part 1", cat: "Lifestyle", cover: "v-summer-glow-1.jpg" },
-  { title: "Summer glow up, part 2", cat: "Lifestyle", cover: "v-summer-glow-2.jpg" },
-  { title: "Summer glow up, styling", cat: "Lifestyle", cover: "v-summer-glow-3.jpg" },
-  { title: "My new glasses", cat: "Lifestyle", cover: "v-eyewear.jpg" },
-  { title: "Whimvoy watch band", cat: "Lifestyle", cover: "v-whimvoy-watch.jpg" },
-  { title: "Yellow summer look", cat: "Fashion", cover: "v-yellow-jumpsuit.jpg" },
-  { title: "Heels unboxing", cat: "Fashion", cover: "v-heels-unboxing.jpg" },
-  { title: "What I ordered", cat: "Fashion", cover: "v-outfit-try-on.jpg" },
-  { title: "JJ's House dress", cat: "Fashion", cover: "v-jjs-house.jpg" },
-  { title: "Hobibear little shoes", cat: "Fashion", cover: "v-hobibear-shoes.jpg" },
-  { title: "Italo jewelry gift", cat: "Unboxing", cover: "v-unboxing-gift.jpg" },
-  { title: "Sunglasses unboxing", cat: "Unboxing", cover: "v-sunglasses.jpg" },
-  { title: "Jewelry, ad style", cat: "Unboxing", cover: "v-jewelry-aesthetic.jpg" },
-  { title: "Clear skin in a week?", cat: "Beauty & Tech", cover: "v-before-after.jpg" },
-  { title: "App I use every day", cat: "Beauty & Tech", cover: "v-tech-app.jpg" },
+export const REELS: string[] = [
+  "DgiTkdgIVxL", "DgdGQ4EI1BK", "DgZ-tQZIJ57", "DgIoyFKIpkT", "DgAt8j-Bucr",
+  "DfrfaAToVUN", "Dfkj9jisdg4", "DfKIBXysnQI", "DePZpFvsCYm", "DeB67EnsRO1",
+  "DdoP3-Os6vQ", "Dc3RvUlM-mO", "DbsvWUYsBlR",
 ];
 
 /* ---------------------------------------------------------------------
@@ -143,7 +129,7 @@ export const PROJECT_TYPES = ["a UGC video", "some UGC photos", "a Reel or Story
 // Little bubbles under the first screen (label, photo, where it jumps)
 export const HIGHLIGHTS: [string, string, string][] = [
   ["about me", "floral-dress-stairs.jpg", "#about"],
-  ["glow up", "v-summer-glow-2.jpg", "#work"],
+  ["my videos", "skincare-fation.jpg", "#work"],
   ["paris", "eiffel-sunset.jpg", "#gallery"],
   ["brands", "pom-peche-mirror.jpg", "#brands"],
   ["love notes", "red-dress-perfume.jpg", "#love"],
