@@ -107,6 +107,7 @@ export const REELS: Reel[] = [
    --------------------------------------------------------------------- */
 export const BRAND_COUNT = "200+";
 export const BRAND_LOGOS: [string, string][] = [
+  ["stylekorean", "StyleKorean"], ["franco-sarto", "Franco Sarto"], ["w-concept", "W Concept"], ["bear-app", ""],
   ["jjs-house", "JJ's House"], ["voghion", "Voghion"], ["eydology", "Eydology"], ["hobibear", "Hobibear"],
   ["pom-peche", "Pom Pêche"], ["stylewe", "StyleWe"], ["meitia", "Meitia"], ["faherty", "Faherty"],
   ["italo-jewelry", "Italo Jewelry"], ["silksilky", "SilkSilky"], ["samiol", "Samiol"], ["soonding", "Soonding"],

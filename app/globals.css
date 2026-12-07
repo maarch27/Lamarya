@@ -413,3 +413,13 @@ h3{font-size:clamp(1.15rem,1.9vw,1.35rem);font-weight:600}
 }
 @media (prefers-reduced-motion:reduce){.snow{display:none}}
 .foot-holly .leaf{fill:var(--gold-l)}
+
+/* Christmas background: snowflakes, gold stars and holly over every section */
+:root{--xmas:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 220 220%22%3E %3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 opacity=%22.75%22%3E %3Cg transform=%22translate(36 40)%22%3E%3Cpath d=%22M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8 0-5 3-8M-3 8 0 5 3 8%22/%3E%3C/g%3E %3Cg transform=%22translate(168 150) scale(.7)%22%3E%3Cpath d=%22M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M-3-8 0-5 3-8M-3 8 0 5 3 8%22/%3E%3C/g%3E %3C/g%3E %3Cg fill=%22%23d6ae62%22 opacity=%22.42%22%3E %3Cpath d=%22M150 30c.4 4 3.6 7.6 7.6 8-4 .4-7.2 4-7.6 8-.4-4-3.6-7.6-7.6-8 4-.4 7.2-4 7.6-8z%22/%3E %3Cpath d=%22M60 160c.3 3 2.7 5.7 5.7 6-3 .3-5.4 3-5.7 6-.3-3-2.7-5.7-5.7-6 3-.3 5.4-3 5.7-6z%22/%3E %3C/g%3E %3Cg transform=%22translate(100 95) rotate(-18)%22 opacity=%22.32%22%3E %3Cpath fill=%22%232f5a44%22 d=%22M0 6C-5-3-13-4-17 0c4 0 4 4 1 5 4 0 4 4 1 6 5 1 11-1 15-5zM3 6c5-9 13-10 17-6-4 0-4 4-1 5-4 0-4 4-1 6-5 1-11-1-15-5z%22/%3E %3Ccircle fill=%22%23b3122e%22 cx=%220%22 cy=%228%22 r=%223%22/%3E%3Ccircle fill=%22%23b3122e%22 cx=%225%22 cy=%228%22 r=%223%22/%3E%3Ccircle fill=%22%23b3122e%22 cx=%222.5%22 cy=%223.5%22 r=%223%22/%3E %3C/g%3E %3Cg fill=%22%23ffffff%22 opacity=%22.7%22%3E%3Ccircle cx=%22190%22 cy=%2270%22 r=%222%22/%3E%3Ccircle cx=%2220%22 cy=%22120%22 r=%221.6%22/%3E%3Ccircle cx=%22120%22 cy=%22200%22 r=%222.2%22/%3E%3Ccircle cx=%2290%22 cy=%2220%22 r=%221.4%22/%3E%3Ccircle cx=%22205%22 cy=%22200%22 r=%221.4%22/%3E%3C/g%3E %3C/svg%3E")}
+body{background-color:var(--pink);background-image:var(--xmas)}
+.site section:not(.contact){background-image:var(--xmas)}
+.site .hero{background-image:radial-gradient(ellipse 70% 55% at 75% 30%,rgba(255,255,255,.55),transparent 70%),var(--xmas)}
+.site .brands,.site .services{background-color:#fbefe6}
+.w-cream{fill:#fbefe6}
+.site .work,.site .gallery{background-color:#f3c1cc}
+.w-pink-m{fill:#f3c1cc}
