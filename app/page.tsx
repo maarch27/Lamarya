@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  NAME, FIRST_NAME, EMAIL, INSTAGRAM, SOCIAL, PHOTOS, GALLERY_ORDER, HERO, ABOUT, STATS, WHY, REELS,
+  NAME, FIRST_NAME, EMAIL, INSTAGRAM, SOCIAL, PHOTOS, GALLERY_ORDER, HERO, ABOUT, STATS, WHY, CATS, REELS, HOLIDAY_RIBBON,
   BRAND_COUNT, BRAND_LOGOS, SERVICES, STEPS, QUOTES, PROJECT_TYPES, HIGHLIGHTS,
-  type SocialIcon,
+  type Cat, type Reel, type SocialIcon,
 } from "./content";
 
 const P = (n: string) => "/image/" + encodeURIComponent(n);
+const igUrl = (id: string) => `https://www.instagram.com/reel/${id}/`;
 
 /* =====================================================================
    LITTLE PIECES
@@ -33,6 +34,38 @@ const Bow = ({ className = "" }: { className?: string }) => (
 
 const Sparkle = ({ className = "" }: { className?: string }) => (
   <svg className={`sparkle ${className}`} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 5 5 9.5 10 10-5 .5-9.5 5-10 10-.5-5-5-9.5-10-10 5-.5 9.5-5 10-10z" /></svg>
+);
+
+/* gentle snowfall over the whole page */
+function Snow() {
+  return (
+    <div className="snow" aria-hidden="true">
+      {Array.from({ length: 34 }, (_, i) => (
+        <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${-((i * 13) % 19)}s`, animationDuration: `${11 + ((i * 7) % 9)}s`, fontSize: `${12 + ((i * 5) % 12)}px`, opacity: 0.45 + ((i * 3) % 5) / 10 }}>❄</i>
+      ))}
+    </div>
+  );
+}
+
+/* ornament garland hanging over the first-screen photos */
+function Garland() {
+  const balls = [["8%", 26, "r"], ["20%", 44, "g"], ["32%", 30, "b"], ["45%", 52, "r"], ["58%", 34, "g"], ["70%", 48, "b"], ["82%", 28, "r"], ["93%", 40, "g"]] as const;
+  return (
+    <div className="garland" aria-hidden="true">
+      <svg viewBox="0 0 600 70" preserveAspectRatio="none"><path d="M0 8 Q150 64 300 30 T600 10" /></svg>
+      {balls.map(([x, h, c], i) => (
+        <span key={i} className={`orn ${c}`} style={{ left: x, animationDelay: `${-i * 0.6}s` }}><i style={{ height: h }} /><b /></span>
+      ))}
+    </div>
+  );
+}
+
+const Holly = ({ className = "" }: { className?: string }) => (
+  <svg className={`holly ${className}`} viewBox="0 0 64 40" aria-hidden="true">
+    <path className="leaf" d="M30 22C22 8 8 6 2 12c6 0 6 6 2 8 6 0 6 6 2 9 8 2 18-1 24-7z" />
+    <path className="leaf" d="M34 22c8-14 22-16 28-10-6 0-6 6-2 8-6 0-6 6-2 9-8 2-18-1-24-7z" />
+    <circle cx="27" cy="25" r="5" /><circle cx="37" cy="25" r="5" /><circle cx="32" cy="18" r="5" />
+  </svg>
 );
 
 /* soft wavy edge between sections */
@@ -168,6 +201,8 @@ export default function Home() {
   const [files, setFiles] = useState<string[]>([]);
   const [lb, setLb] = useState<number | null>(null);
   const [menu, setMenu] = useState(false);
+  const [cat, setCat] = useState<Cat>(CATS[0]);
+  const [reel, setReel] = useState<Reel | null>(null);
   const [f, setF] = useState(BLANK);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
@@ -182,23 +217,22 @@ export default function Home() {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
-  }, [files.length]);
+  }, [files.length, cat]);
 
-  const used = new Set<string>([PHOTOS.heart, PHOTOS.oval, PHOTOS.ticket, PHOTOS.about, PHOTOS.letter, ...PHOTOS.why].filter(Boolean));
+  const used = new Set<string>([PHOTOS.heart, PHOTOS.oval, PHOTOS.ticket, PHOTOS.about, PHOTOS.letter, ...PHOTOS.why, ...REELS.map((r) => r.cover)].filter(Boolean));
   const rest = files.filter((n) => !used.has(n));
   const gallery = [...GALLERY_ORDER.filter((n) => rest.includes(n)), ...rest.filter((n) => !GALLERY_ORDER.includes(n))];
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLb(null);
+      if (e.key === "Escape") { setLb(null); setReel(null); }
       if (gallery.length && e.key === "ArrowRight") setLb((i) => (i === null ? i : (i + 1) % gallery.length));
       if (gallery.length && e.key === "ArrowLeft") setLb((i) => (i === null ? i : (i - 1 + gallery.length) % gallery.length));
     };
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   }, [gallery.length]);
 
-  const reelRow = useRef<HTMLDivElement>(null);
-  const slide = (dir: number) => reelRow.current?.scrollBy({ left: dir * reelRow.current.clientWidth * 0.8, behavior: "smooth" });
+  const world = REELS.filter((r) => r.cat === cat);
   const rows: [string, string][][] = [];
   for (let i = 0; i < BRAND_LOGOS.length; i += 6) rows.push(BRAND_LOGOS.slice(i, i + 6));
 
@@ -234,6 +268,12 @@ export default function Home() {
         </defs>
       </svg>
 
+      <Snow />
+      {HOLIDAY_RIBBON.length > 0 && (
+        <div className="ribbon" aria-label="Holiday booking">
+          <div className="ribbon-row">{[0, 1, 2, 3].map((k) => HOLIDAY_RIBBON.map((t, i) => <span key={`${k}-${i}`}>{t} <Sparkle /></span>))}</div>
+        </div>
+      )}
       <header className="top">
         <div className="top-pill">
           <a href="#home" className="logo"><span>Dr.</span> Lamarya<Heart /></a>
@@ -265,7 +305,9 @@ export default function Home() {
           <div className="oval-photo"><Photo src={PHOTOS.oval} alt={`${FIRST_NAME} at night with the Eiffel Tower`} pos="50% 30%" eager /></div>
           <div className="ticket-photo"><Photo src={PHOTOS.ticket} alt={`${FIRST_NAME} smiling`} pos="50% 35%" eager /><span>ugc ♡ paris</span></div>
           <span className="status"><i /> {HERO.status}</span>
+          <Garland />
           <Bow className="hero-bow" />
+          <Holly className="hero-holly" />
           <Sparkle className="sp1" /><Sparkle className="sp2" /><Sparkle className="sp3" />
         </div>
       </section>
@@ -315,20 +357,17 @@ export default function Home() {
       {/* VIDEOS */}
       <section className="work" id="work">
         <Wave className="w-pink-m" />
-        <Title tag="press play" text="My latest campaigns, straight from my Instagram. Swipe through and tap one to watch it right here.">my little videos</Title>
-        <div className="reel-wrap rv">
-          <button type="button" className="reel-arrow prev" onClick={() => slide(-1)} aria-label="Previous videos">‹</button>
-          <div className="reels" ref={reelRow}>
-            {REELS.map((id, i) => (
-              <div key={id} className="reel">
-                <div className="reel-frame">
-                  <iframe src={`https://www.instagram.com/reel/${id}/embed/`} title={`${FIRST_NAME}'s video ${i + 1}`} loading="lazy" scrolling="no" allowFullScreen />
-                </div>
-                <a className="reel-t" href={`https://www.instagram.com/reel/${id}/`} target="_blank" rel="noreferrer">watch on Instagram ♡</a>
-              </div>
-            ))}
-          </div>
-          <button type="button" className="reel-arrow next" onClick={() => slide(1)} aria-label="More videos">›</button>
+        <Title tag="press play" text="My latest campaigns, from cozy Christmas hauls to K-beauty routines. Tap one to watch it right here.">my little videos</Title>
+        <div className="tabs" role="tablist">
+          {CATS.map((c) => <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? "on" : ""} onClick={() => setCat(c)}>{c}</button>)}
+        </div>
+        <div className="reels" key={cat}>
+          {world.map((r) => (
+            <button key={r.id} className="reel" onClick={() => setReel(r)} aria-label={`Play ${r.title}`}>
+              <span className="reel-img"><Photo src={r.cover} alt="" pos="50% 30%" /><span className="brand-tag">{r.brand}</span><span className="play" aria-hidden="true">▶</span></span>
+              <span className="reel-t">{r.title}</span>
+            </button>
+          ))}
         </div>
         <p className="reel-more"><a href={INSTAGRAM} target="_blank" rel="noreferrer">see all my videos on Instagram →</a></p>
       </section>
@@ -445,7 +484,9 @@ export default function Home() {
 
       <footer className="foot">
         <Wave className="w-foot" />
-        <p className="bye">see you soon <Heart /></p>
+        <Holly className="foot-holly" />
+        <p className="bye">merry everything <Heart /></p>
+        <p className="bye-sub">and see you in the new year</p>
         <ul className="icons">{SOCIAL.map((s) => <li key={s.name}><a href={s.url} target={s.icon === "mail" ? undefined : "_blank"} rel="noreferrer" aria-label={s.name}><Icon name={s.icon} /></a></li>)}</ul>
         <small>© {new Date().getFullYear()} {NAME} · made with love in Paris</small>
       </footer>
@@ -459,6 +500,15 @@ export default function Home() {
             <button className="nav prev" aria-label="Previous" onClick={(e) => { e.stopPropagation(); setLb((lb - 1 + gallery.length) % gallery.length); }}>‹</button>
             <button className="nav next" aria-label="Next" onClick={(e) => { e.stopPropagation(); setLb((lb + 1) % gallery.length); }}>›</button>
           </>)}
+        </div>
+      )}
+      {reel && (
+        <div className="modal" role="dialog" aria-modal="true" aria-label={reel.title} onClick={() => setReel(null)}>
+          <div className="frame" onClick={(e) => e.stopPropagation()}>
+            <iframe src={`${igUrl(reel.id)}embed/`} title={reel.title} allowFullScreen />
+            <a href={igUrl(reel.id)} target="_blank" rel="noreferrer">Open on Instagram</a>
+          </div>
+          <button className="x" aria-label="Close" onClick={() => setReel(null)}>×</button>
         </div>
       )}
     </main>

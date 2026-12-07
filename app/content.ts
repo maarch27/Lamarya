@@ -40,12 +40,12 @@ export const GALLERY_ORDER = [
    WORDS. Written the way she talks: soft, warm, a little bit cute.
    --------------------------------------------------------------------- */
 export const HERO = {
-  hello: "hi, I'm Lamara",
-  note: "your favorite creator (I hope!)",
+  hello: "merry & bright, I'm Lamara",
+  note: "now booking holiday campaigns ♡",
   text: "I film cozy, honest little stories around the things I actually love: skincare, pretty outfits, clever gadgets and my favorite corners of Paris. You send the product, I make people fall for it.",
   niches: ["beauty", "fashion", "health", "travel", "tech"],
   place: "Paris & USA, usually with a camera in my bag",
-  status: "currently filming in Paris",
+  status: "filming Christmas content",
 };
 
 export const ABOUT = {
@@ -74,16 +74,31 @@ export const WHY: [string, string, string][] = [
   ["✦", "An audience that trusts me", "Mostly in the US, UK and Europe, and they actually ask me where things are from."],
 ];
 
+// Holiday banner across the top of the site (set to [] to hide it after the holidays)
+export const HOLIDAY_RIBBON = ["now booking Christmas & New Year campaigns", "limited holiday spots", "gift guides, unboxings & cozy winter stories"];
+
 /* ---------------------------------------------------------------------
-   VIDEOS: her Instagram reels, shown live on the site (they play right
-   on the page). To add one, copy the part after /reel/ in the link,
-   e.g. https://www.instagram.com/reel/DgiTkdgIVxL/  ->  "DgiTkdgIVxL".
-   Newest first.
+   VIDEOS: her Instagram reels. id is the part after /reel/ in the link,
+   cover is the still in public/image, brand is shown as a little tag.
+   Tapping a card plays the reel on the site. Newest first.
    --------------------------------------------------------------------- */
-export const REELS: string[] = [
-  "DgiTkdgIVxL", "DgdGQ4EI1BK", "DgZ-tQZIJ57", "DgIoyFKIpkT", "DgAt8j-Bucr",
-  "DfrfaAToVUN", "Dfkj9jisdg4", "DfKIBXysnQI", "DePZpFvsCYm", "DeB67EnsRO1",
-  "DdoP3-Os6vQ", "Dc3RvUlM-mO", "DbsvWUYsBlR",
+export const CATS = ["holiday edit", "beauty", "fashion & travel", "tech"] as const;
+export type Cat = (typeof CATS)[number];
+export type Reel = { id: string; title: string; brand: string; cat: Cat; cover: string };
+export const REELS: Reel[] = [
+  { id: "DgiTkdgIVxL", title: "And the award goes to…", brand: "StyleKorean", cat: "holiday edit", cover: "reel-stylekorean-awards.jpg" },
+  { id: "DgdGQ4EI1BK", title: "Cozy Christmas haul", brand: "Temu", cat: "holiday edit", cover: "reel-temu-christmas.jpg" },
+  { id: "DgZ-tQZIJ57", title: "One-piece ski jumpsuit", brand: "Vector", cat: "holiday edit", cover: "reel-vector-ski.jpg" },
+  { id: "DgIoyFKIpkT", title: "4 Christmas-movie cities", brand: "Luxury Escapes", cat: "holiday edit", cover: "reel-luxury-escapes.jpg" },
+  { id: "DgAt8j-Bucr", title: "Acne-prone K-beauty edit", brand: "AXIS-Y × StyleKorean", cat: "beauty", cover: "reel-axisy-kbeauty.jpg" },
+  { id: "DfrfaAToVUN", title: "My combination skin routine", brand: "YesStyle", cat: "beauty", cover: "reel-yesstyle-routine.jpg" },
+  { id: "DePZpFvsCYm", title: "Glowy Korean skincare", brand: "Soonding", cat: "beauty", cover: "reel-soonding-skincare.jpg" },
+  { id: "DeB67EnsRO1", title: "6-in-1 hair styler", brand: "GlamUp", cat: "beauty", cover: "reel-glamup-hair.jpg" },
+  { id: "Dfkj9jisdg4", title: "NYC in the fall", brand: "travel diary", cat: "fashion & travel", cover: "reel-nyc-fall.jpg" },
+  { id: "DfKIBXysnQI", title: "Perfect fall afternoon", brand: "Franco Sarto", cat: "fashion & travel", cover: "reel-franco-sarto.jpg" },
+  { id: "DdoP3-Os6vQ", title: "My Jeulia favorites", brand: "Jeulia", cat: "fashion & travel", cover: "reel-jeulia-ring.jpg" },
+  { id: "DbsvWUYsBlR", title: "When jewelry meets tech", brand: "Interstella", cat: "tech", cover: "reel-interstella-earbuds.jpg" },
+  { id: "Dc3RvUlM-mO", title: "AI videos from one photo", brand: "Miu AI", cat: "tech", cover: "reel-miu-ai.jpg" },
 ];
 
 /* ---------------------------------------------------------------------
@@ -129,7 +144,7 @@ export const PROJECT_TYPES = ["a UGC video", "some UGC photos", "a Reel or Story
 // Little bubbles under the first screen (label, photo, where it jumps)
 export const HIGHLIGHTS: [string, string, string][] = [
   ["about me", "floral-dress-stairs.jpg", "#about"],
-  ["my videos", "skincare-fation.jpg", "#work"],
+  ["holiday edit", "reel-temu-christmas.jpg", "#work"],
   ["paris", "eiffel-sunset.jpg", "#gallery"],
   ["brands", "pom-peche-mirror.jpg", "#brands"],
   ["love notes", "red-dress-perfume.jpg", "#love"],
